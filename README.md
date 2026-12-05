@@ -1,129 +1,227 @@
-# Notebook — A Local Workspace for Security Research
+<div align="center">
 
-A lightweight, browser-based notebook for organizing notes during **authorized penetration tests, red-team engagements, vulnerability research, and security assessments**.
+<!-- three.js-inspired README hero — pure GitHub-safe HTML/CSS/SVG -->
 
-Notebook keeps work in separate pages so you can record observations, testing notes, reproduction steps, and remediation ideas without needing an account or a backend service. It runs as a standalone HTML file and stores its data in the browser on the device where it is opened.
+<img src="https://capsule-render.vercel.app/api?type=waving&height=250&text=NOTEBOOK%20FOR%20HACKERS&fontSize=48&fontAlignY=38&fontColor=ffffff&desc=LOCAL%20NOTES%20FOR%20AUTHORIZED%20SECURITY%20WORK&descSize=18&descAlignY=58&animation=twinkling&color=0:09090b,50:111827,100:064e3b" width="100%" alt="Notebook for Hackers" />
 
-> **Important:** Notebook is a general-purpose note-taking tool. It is not a penetration-testing scanner, exploitation framework, evidence-management platform, or secure vault. Use it only for information you are authorized to collect and store.
+[![License](https://img.shields.io/badge/license-not%20specified-111827?style=for-the-badge&logo=github&logoColor=white)](.)
+[![Platform](https://img.shields.io/badge/platform-browser-065f46?style=for-the-badge&logo=html5&logoColor=white)](.)
+[![Storage](https://img.shields.io/badge/storage-localStorage-1d4ed8?style=for-the-badge&logo=googlechrome&logoColor=white)](.)
+[![Dependencies](https://img.shields.io/badge/dependencies-zero-8b5cf6?style=for-the-badge&logo=javascript&logoColor=white)](.)
 
-## Features
+</div>
 
-- **Separate pages:** Create, rename, duplicate, and delete notebook pages.
-- **Search:** Search page titles and note content from the sidebar.
-- **Automatic local saving:** Changes are saved to the browser's `localStorage`.
-- **Light and dark themes:** Switch between the two themes; the selected theme is saved locally.
-- **Notebook backup:** Export all pages and notebook settings as a JSON file.
-- **Import backups:** Import pages from a JSON backup. Imported pages are added to the existing notebook rather than replacing existing pages.
-- **Download individual notes:** Save the current page as a plain-text (`.txt`) file.
-- **Writing statistics:** See the current page's word and character counts.
-- **Responsive layout:** Use the notebook on desktop and smaller screens.
-- **No build step:** The app is a self-contained HTML file with inline CSS and JavaScript.
+## <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHd3cmYycnpzdDMzNzB6cG1lYmt5cGJ1aGJ6Ymd6MHl5cmEwcyZlcD12MV9naWZfYnJvdy8&rid=giphy.gif" width="28"> // The Notebook
 
-## Suitable security-workflow uses
+> A lightweight, browser-based notebook for organizing notes from authorized penetration tests, red-team engagements, vulnerability research, and security assessments.
 
-You can use pages to organize notes for activities such as:
+<table>
+<tr>
+<td width="50%" valign="top">
 
-- Engagement scope, rules of engagement, and approved test windows.
-- Asset and endpoint observations.
-- Web application and API testing notes.
-- Authentication and authorization test observations.
-- Vulnerability reproduction steps and impact analysis.
-- Evidence references and timestamps.
-- Remediation suggestions and retest results.
-- Research notes, hypotheses, and follow-up tasks.
+### 01 — Private by design
 
-These are suggested ways to organize your notes; the app does not automatically discover assets, run tests, validate vulnerabilities, capture evidence, or generate formal assessment reports.
+Your pages, metadata, active page, and theme stay in browser `localStorage`. There is no account system, backend, database, or cloud sync.
 
-## Getting started
+</td>
+<td width="50%" valign="top">
 
-### Option 1: Run locally
+### 02 — Portable by default
 
-1. Download or clone this repository.
-2. Open `notebook.html` in a modern browser.
-3. Select **New page** to create a note.
-4. Enter a page heading and write in the editor. Changes are saved locally by the browser.
+Export the complete notebook as JSON, import an existing backup, or download a single page as plain text.
 
-No package installation, development server, database, or API key is required for the supplied standalone app.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-### Option 2: Host as a static site
+### 03 — Zero build step
 
-You can publish the HTML file using a static web host, such as GitHub Pages or another static-hosting provider:
+The supplied implementation is a self-contained HTML application with inline CSS and vanilla JavaScript.
 
-1. Add `notebook.html` to the repository.
-2. Configure the host to publish the directory containing the file.
-3. Open the published HTML file in your browser.
+</td>
+<td width="50%" valign="top">
 
-Use HTTPS when hosting it. Browser storage is associated with the site's origin, so notes saved on one origin are not automatically available on another origin or on another device.
+### 04 — Flexible workspace
 
-## Using the notebook
+Create, rename, duplicate, and delete pages. Search across titles and body text, and switch between light and dark themes.
 
-| Action | How |
-|---|---|
-| Create a page | Select **New page** in the sidebar. |
-| Edit a page | Select it from the sidebar, then edit its heading or text. |
-| Find notes | Type in **Search your notes**. Search checks both titles and body text. |
-| Duplicate a page | Use the duplicate-page control in the top bar. |
-| Download a page | Use the download control in the top bar to save the current page as `.txt`. |
-| Delete a page | Use the delete control and confirm the deletion. |
-| Back up the notebook | Select **Export notebook** to download a JSON backup. |
-| Import a backup | Select **Import notebook** and choose a previously exported JSON file. Existing pages are kept. |
-| Change appearance | Use the theme control in the sidebar to switch between light and dark mode. |
+</td>
+</tr>
+</table>
 
-### Keyboard shortcuts
+---
 
-- `Ctrl + Alt + N` (Windows/Linux) or `Cmd + Option + N` (macOS): create a new page.
-- `Ctrl + Alt + F` (Windows/Linux) or `Cmd + Option + F` (macOS): focus the note search field.
+<div align="center">
 
-## Data storage and privacy
+## <span style="color:#10b981">◆</span> Quick Start
 
-Notebook is client-side in the supplied implementation:
+</div>
 
-- Page content, page metadata, the active page, and the selected theme are stored in the browser's `localStorage` under the key `personal-notebook-v1`.
-- The app does not include a server-side database, account system, or synchronization service.
-- Export creates a JSON backup of the notebook. Individual page downloads are plain-text files.
-- Import validates that each imported page has string `title` and `text` fields, then adds those pages to the current notebook.
+```bash
+# Clone the repository
+git clone https://github.com/AhsanFarazkhan/Notebook-For-Hackers.git
+cd Notebook-For-Hackers
 
-**Local storage is not the same as encrypted storage.** Anyone with access to the browser profile or an appropriate script running in the same site context may be able to access locally stored notes. Browser data can also be lost when site data is cleared, storage is unavailable, or the browser profile is removed. Export backups regularly and keep them in an appropriately protected location.
+# Open README-ready source or the standalone application when present
+open notebook.html        # macOS
+xdg-open notebook.html    # Linux
+start notebook.html       # Windows
+```
 
-### Operational security guidance
+> [!NOTE]
+> No package installation, development server, database, API key, or build command is required for a standalone HTML build.
 
-For red-team and pentest work:
+```mermaid
+flowchart LR
+    A[Open notebook.html] --> B[Browser UI]
+    B --> C[Edit page]
+    C --> D[localStorage]
+    D --> E[JSON backup]
+    D --> F[Plain-text export]
+```
 
-- Do not store passwords, API keys, private keys, session cookies, access tokens, or other secrets in the notebook.
-- Do not enter client-sensitive data, personal data, or restricted evidence unless the engagement explicitly permits this storage method and your organization's data-handling rules allow it.
-- Keep scope, authorization, and rules of engagement separate and clear; notes do not grant permission to test a system.
-- Sanitize exported backups before sharing them. JSON and text exports may contain the full contents of your notes.
-- Use an approved encrypted storage location for sensitive engagement records and evidence.
+---
 
-## Technical details
+<div align="center">
 
-- **Frontend:** HTML, CSS, and vanilla JavaScript.
-- **Persistence:** Browser `localStorage`.
-- **Dependencies:** None in the supplied HTML file.
-- **Backend:** None.
-- **Data format:** JSON for notebook backups; plain text for individual page downloads.
+## <span style="color:#10b981">◆</span> Core Operations
 
-## Current limitations
+</div>
 
-- No user authentication, access control, or multi-user collaboration.
-- No encryption layer for notes or exported backups.
-- No cloud synchronization or server-side storage.
-- No markdown renderer, rich-text editor, attachments, or built-in evidence capture.
-- No vulnerability scanning, proxy integration, payload execution, or automated report generation.
-- No automatic backup scheduling or recovery service.
+| Action | Control |
+|:---|:---|
+| **Create a page** | Select **New page** |
+| **Edit a page** | Select it from the sidebar, then edit heading or text |
+| **Find notes** | Type in **Search your notes** |
+| **Duplicate a page** | Use the duplicate-page control |
+| **Download a page** | Use the download control to save `.txt` |
+| **Delete a page** | Use delete and confirm the action |
+| **Back up** | Select **Export notebook** |
+| **Restore** | Select **Import notebook** and choose a JSON backup |
+| **Change appearance** | Switch between light and dark themes |
 
-## Repository contents
+### Keyboard
+
+| Shortcut | Action |
+|:---|:---|
+| `Ctrl + Alt + N` / `Cmd + Option + N` | Create a page |
+| `Ctrl + Alt + F` / `Cmd + Option + F` | Focus note search |
+
+---
+
+## // Suitable Workflows
+
+- Engagement scope, rules of engagement, and approved test windows
+- Asset and endpoint observations
+- Web application and API testing notes
+- Authentication and authorization observations
+- Vulnerability reproduction steps and impact analysis
+- Evidence references and timestamps
+- Remediation suggestions and retest results
+- Research hypotheses and follow-up tasks
+
+> [!IMPORTANT]
+> This application does not discover assets, run tests, validate vulnerabilities, capture evidence, or generate formal assessment reports. It is a manual notebook only.
+
+---
+
+## // Data & Privacy
+
+<table>
+<tr>
+<td>
+
+**Local storage**  
+Pages and settings are associated with the browser origin.
+
+</td>
+<td>
+
+**No encryption**  
+Browser storage is not an encrypted vault.
+
+</td>
+<td>
+
+**Backups matter**  
+Export regularly and protect backup files.
+
+</td>
+</tr>
+</table>
+
+Local storage is tied to the site origin. Clearing site data, losing browser storage, removing a browser profile, or changing origins can make data unavailable. Anyone with access to the browser profile or an injected script may access stored notes.
+
+> [!WARNING]
+> Do not store passwords, API keys, private keys, session cookies, access tokens, personal data, or restricted evidence unless your engagement explicitly permits that storage and your organization's rules allow it.
+
+---
+
+<div align="center">
+
+## <span style="color:#10b981">◆</span> Technical Profile
+
+</div>
+
+```text
+FRONTEND     HTML + CSS + Vanilla JavaScript
+PERSISTENCE  Browser localStorage
+BACKUP       JSON export / import
+EXPORT       Plain-text page download
+DEPENDENCIES None
+BACKEND      None
+BUILD        None
+SYNC         None
+```
+
+### Repository contents
 
 ```text
 .
-├── notebook.html   # Standalone notebook application
-└── README.md       # Project documentation
+├── README.md        # Project documentation
+└── notebook.html    # Standalone application — expected entry point
 ```
 
-## Responsible use
+> [!CAUTION]
+> `notebook.html` is documented by this project but was not present in the repository at the time this README was generated.
 
-Use this tool for lawful security research and assessments that you own or are explicitly authorized to perform. Follow the applicable scope, rules of engagement, disclosure requirements, and data-retention policies. Do not use notes or findings collected outside your authorization.
+---
 
-## License
+<div align="center">
 
-No license is specified in the supplied project. Add a `LICENSE` file before allowing others to reuse, modify, or redistribute the project. Until then, do not assume that the repository grants a particular open-source license.
+## <span style="color:#10b981">◆</span> Operational Boundaries
+
+</div>
+
+- No authentication or access control
+- No encryption layer
+- No cloud synchronization or server storage
+- No markdown renderer or rich-text editor
+- No attachments or evidence capture
+- No vulnerability scanning or payload execution
+- No automated reporting or retest workflow
+- No scheduled backups or recovery service
+
+---
+
+## // Responsible Use
+
+Use this tool only for lawful security research and assessments that you own or are explicitly authorized to perform. Follow the engagement scope, rules of engagement, disclosure requirements, and data-retention policies.
+
+- Keep scope and authorization separate and clear
+- Do not store credentials or secrets
+- Sanitize exports before sharing them
+- Back up sensitive records in approved protected storage
+
+## // License
+
+No license is currently specified in the repository. Add a `LICENSE` file before assuming reuse, modification, or redistribution rights are granted.
+
+<div align="center">
+
+### `ACCESS GRANTED` · `LOCAL FIRST` · `AUTHORIZED ONLY`
+
+<img src="https://capsule-render.vercel.app/api?type=waving&height=120&section=footer&text=NOTEBOOK%20FOR%20HACKERS&fontSize=24&fontColor=a7f3d0&animation=twinkling&color=0:064e3b,50:111827,100:09090b" width="100%" alt="Notebook footer" />
+
+</div>
