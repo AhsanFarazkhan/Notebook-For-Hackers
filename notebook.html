@@ -12,7 +12,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M4 4h14a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2zM8 4v16M4 17h16"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+<symbol id="ic-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
 <symbol id="file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h6"/></symbol>
 <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
 <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
@@ -26,7 +26,7 @@
 <div class="app"><div id="overlay" class="overlay"></div><aside class="sidebar" id="sidebar">
 <div class="brand"><div class="brand-mark"><svg><use href="#book"/></svg></div><div><strong>Notebook.</strong><small>A space for your thoughts.</small></div></div>
 <button class="new" id="new"><svg><use href="#plus"/></svg> New page</button>
-<label class="search"><svg><use href="#search"/></svg><input id="search" placeholder="Search your notes" aria-label="Search notes" autocomplete="off"></label>
+<label class="search"><svg><use href="#ic-search"/></svg><input id="search" placeholder="Search your notes" aria-label="Search notes" autocomplete="off"></label>
 <div class="section"><span>Your pages</span><span id="count">0</span></div><nav class="pages" id="pages" aria-label="Notebook pages"></nav>
 <div class="side-bottom"><button class="side-action" id="export"><svg><use href="#download"/></svg> Export notebook</button><button class="side-action" id="import"><svg><use href="#upload"/></svg> Import notebook</button><button class="side-action" id="theme"><svg><use id="themeIcon" href="#moon"/></svg><span id="themeLabel">Dark mode</span></button><div class="side-note">Stored on this browser · Export to back up</div></div>
 <input type="file" id="importFile" accept=".json,application/json" hidden></aside>
